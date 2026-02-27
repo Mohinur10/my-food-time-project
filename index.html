@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOOR — Hashamatli Kafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">NOOR</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menyu</a></li>
+    <li><a href="#experience">Tajriba</a></li>
+    <li><a href="#hours">Vaqt</a></li>
+    <li><a href="#" onclick="openModal(); return false;">Buyurtma</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Toshkent · O'zbekiston · Est. 2024</p>
+    <h1 class="hero-title">NOOR<br><em>Kafe</em></h1>
+    <p class="hero-subtitle">Hashamatli muhit · Oliy sifat · Unutilmas ta'm</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Menyuni ko'rish</a>
+      <a href="#" onclick="openModal(); return false;" class="btn-outline">Buyurtma qilish</a>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="reveal">
+    <p class="section-eyebrow">— Bizning Menyu</p>
+    <h2 class="section-title">Har bir taom —<br>bir <em style="font-style:italic; color:var(--gold)">san'at asari</em></h2>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" onclick="showMenu('first')">1-chi Taom</button>
+    <button class="menu-tab" onclick="showMenu('second')">2-chi Taom</button>
+    <button class="menu-tab" onclick="showMenu('third')">3-chi Taom</button>
+    <button class="menu-tab" onclick="showMenu('snacks')">Snacklar</button>
+    <button class="menu-tab" onclick="showMenu('drinks')">Ichimliklar</button>
+  </div>
+
+  <div class="menu-panel active" id="menu-first">
+    <div class="menu-grid">
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Uy sho'rva</span>
+          <span class="menu-item-price">35,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Chef's Pick</span>
+        <p class="menu-item-desc">Qo'zichoq go'shtidan pishirilgan, o'tlar bilan bezatilgan an'anaviy sho'rva. 8 soat dimlanadi.</p>
+        <button class="add-btn" onclick="addItem('Uy sho\'rva', 35000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Mastava</span>
+          <span class="menu-item-price">32,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Go'sht va guruch asosidagi boy mastava, tarvuz va bodring salatasi bilan.</p>
+        <button class="add-btn" onclick="addItem('Mastava', 32000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Lagʻmon Sho'rva</span>
+          <span class="menu-item-price">38,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Yangi</span>
+        <p class="menu-item-desc">Qo'lda tortilgan qoʻshimcha uzun lag'mon, mol go'shti va qovurilgan sabzavotlar bilan.</p>
+        <button class="add-btn" onclick="addItem('Lagʻmon Sho\'rva', 38000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Osh Ko'rpa</span>
+          <span class="menu-item-price">29,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Zaytun yog'i va so'z bilan pishirilgan kremsimon sho'rva. Yumshoq non bilan beriladi.</p>
+        <button class="add-btn" onclick="addItem('Osh Ko\'rpa', 29000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Kremli Zuppa</span>
+          <span class="menu-item-price">42,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Premium</span>
+        <p class="menu-item-desc">Zamburug' va trüffel kremli sho'rva, kroutonlar va yashil piyoz bilan.</p>
+        <button class="add-btn" onclick="addItem('Kremli Zuppa', 42000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Shashlik Sho'rva</span>
+          <span class="menu-item-price">45,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Tandirda pishirilgan go'sht va ko'mirda qovurilgan sabzavotlar asosidagi boy sho'rva.</p>
+        <button class="add-btn" onclick="addItem('Shashlik Sho\'rva', 45000)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="menu-second">
+    <div class="menu-grid">
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Osh (Palov)</span>
+          <span class="menu-item-price">65,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Klassik</span>
+        <p class="menu-item-desc">Qo'zi go'shti, ziravorlar bilan pishirilgan an'anaviy Toshkent palovi. Sariyog'da qovurilgan.</p>
+        <button class="add-btn" onclick="addItem('Osh (Palov)', 65000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Manti</span>
+          <span class="menu-item-price">55,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Bug'da pishirilgan yupqa xamir ichida go'sht. Qatiq va qovurilgan piyoz bilan.</p>
+        <button class="add-btn" onclick="addItem('Manti', 55000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Kabob Assortimenti</span>
+          <span class="menu-item-price">95,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Chef's Pick</span>
+        <p class="menu-item-desc">Mol, qo'zi va tovuq kabolari, ko'mirda qovurilgan, turli souslar bilan.</p>
+        <button class="add-btn" onclick="addItem('Kabob Assortimenti', 95000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Qovurma Lag'mon</span>
+          <span class="menu-item-price">58,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Qovurilgan qo'l uzun lag'mon, mol go'shti va qoʻshimcha sabzavotlar bilan.</p>
+        <button class="add-btn" onclick="addItem('Qovurma Lag\'mon', 58000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Tandir Tovuq</span>
+          <span class="menu-item-price">85,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Premium</span>
+        <p class="menu-item-desc">Butun tandirda 4 soat pishirilgan tovuq, aromatik ziravorlar va limon bilan.</p>
+        <button class="add-btn" onclick="addItem('Tandir Tovuq', 85000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Steak Premium</span>
+          <span class="menu-item-price">120,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Signature</span>
+        <p class="menu-item-desc">A5 darajali mol go'shti steaki, trüffel sousi, pishirilgan sabzavotlar bilan beriladi.</p>
+        <button class="add-btn" onclick="addItem('Steak Premium', 120000)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="menu-third">
+    <div class="menu-grid">
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Halva</span>
+          <span class="menu-item-price">28,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">An'anaviy</span>
+        <p class="menu-item-desc">Qo'l bilan tayyorlangan mahalliy halva, qovoq urug'i va asal bilan bezatilgan.</p>
+        <button class="add-btn" onclick="addItem('Halva', 28000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Tiramisu Noor</span>
+          <span class="menu-item-price">45,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Chef's Pick</span>
+        <p class="menu-item-desc">Italyan klassikasining Noor versiyasi — zaytun yog'i, qahva va kakao bilan.</p>
+        <button class="add-btn" onclick="addItem('Tiramisu Noor', 45000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Baklava</span>
+          <span class="menu-item-price">32,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Pishta va asal bilan qatlamlangan milliy baklava. Yupqa qatlam, qisqa pishirilgan.</p>
+        <button class="add-btn" onclick="addItem('Baklava', 32000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Crème Brûlée</span>
+          <span class="menu-item-price">38,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Yangi</span>
+        <p class="menu-item-desc">Krema brulee — karamel qobiq ostida yumaloq, kremsimon gerbera.</p>
+        <button class="add-btn" onclick="addItem('Crème Brûlée', 38000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Shokolad Fondan</span>
+          <span class="menu-item-price">42,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Issiq shokolad fondan, belgiya shokoladi, vanil muzqaymoq bilan.</p>
+        <button class="add-btn" onclick="addItem('Shokolad Fondan', 42000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Meva Trelisi</span>
+          <span class="menu-item-price">55,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Mavsumiy</span>
+        <p class="menu-item-desc">Mavsumiy mevalar — anor, gilos, o'rik bilan krema va asal bilan bezatilgan.</p>
+        <button class="add-btn" onclick="addItem('Meva Trelisi', 55000)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="menu-snacks">
+    <div class="menu-grid">
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Artisanal Non</span>
+          <span class="menu-item-price">18,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Tandirda pishirilgan issiq non, sariyog' va asal bilan beriladi.</p>
+        <button class="add-btn" onclick="addItem('Artisanal Non', 18000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Pishta Snoacks</span>
+          <span class="menu-item-price">22,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Tuzlangan va qovurilgan pishta, bodom va yong'oq assortimanti.</p>
+        <button class="add-btn" onclick="addItem('Pishta Snacks', 22000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Bruschetta</span>
+          <span class="menu-item-price">25,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Mashhur</span>
+        <p class="menu-item-desc">Qovurilgan bread ustida pomidor, qaymoq pishloq va reyhan bargi.</p>
+        <button class="add-btn" onclick="addItem('Bruschetta', 25000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Samsa</span>
+          <span class="menu-item-price">15,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Tandirda pishirilgan piyozli va go'shtli milliy samsa, qatlamli xamir.</p>
+        <button class="add-btn" onclick="addItem('Samsa', 15000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Cheese Board</span>
+          <span class="menu-item-price">68,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Premium</span>
+        <p class="menu-item-desc">5 xil pishloq, uzum, iqtisodiy vinograd, kreker va asal bilan beriladi.</p>
+        <button class="add-btn" onclick="addItem('Cheese Board', 68000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Zaytun Assortimanti</span>
+          <span class="menu-item-price">30,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Yashil va qora zaytun, kapari, ziravorlar bilan. O'rta dengiz uslubida.</p>
+        <button class="add-btn" onclick="addItem('Zaytun Assortimanti', 30000)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="menu-drinks">
+    <div class="menu-grid">
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Coca-Cola</span>
+          <span class="menu-item-price">15,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Gazli</span>
+        <p class="menu-item-desc">Klassik Coca-Cola, muz va limon bilan, sovuq shisha yoki qutida.</p>
+        <button class="add-btn" onclick="addItem('Coca-Cola', 15000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">San Pellegrino</span>
+          <span class="menu-item-price">22,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Premium</span>
+        <p class="menu-item-desc">Italyan mineralsuvi, limon yoki apelsin aromati bilan.</p>
+        <button class="add-btn" onclick="addItem('San Pellegrino', 22000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Anor Sharbati</span>
+          <span class="menu-item-price">25,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Toza siqilgan mahalliy anordan tayyorlangan sog'lom sharbat. Qand qo'shilmagan.</p>
+        <button class="add-btn" onclick="addItem('Anor Sharbati', 25000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Limonada Noor</span>
+          <span class="menu-item-price">28,000 so'm</span>
+        </div>
+        <span class="menu-item-badge">Signature</span>
+        <p class="menu-item-desc">Uyda tayyorlangan limonada — qo'ng'ir shakar, limon va yasmin guli bilan.</p>
+        <button class="add-btn" onclick="addItem('Limonada Noor', 28000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">O'rik Kompoti</span>
+          <span class="menu-item-price">18,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Issiq yoki sovuq mahalliy o'rik kompoti — milliy ichimlik.</p>
+        <button class="add-btn" onclick="addItem('O\'rik Kompoti', 18000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Ko'k Choy</span>
+          <span class="menu-item-price">12,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">An'anaviy o'zbek ko'k choyi, asal va nan bilan. Issiq qilib beriladi.</p>
+        <button class="add-btn" onclick="addItem('Ko\'k Choy', 12000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Qora Qahva</span>
+          <span class="menu-item-price">20,000 so'm</span>
+        </div>
+        <p class="menu-item-badge">Klassik</span>
+        <p class="menu-item-desc">Etiopia arabika, moka pot yoki espresso uslubida tayyorlanadi.</p>
+        <button class="add-btn" onclick="addItem('Qora Qahva', 20000)">+</button>
+      </div>
+      <div class="menu-item reveal">
+        <div class="menu-item-header">
+          <span class="menu-item-name">Mango Smoothie</span>
+          <span class="menu-item-price">32,000 so'm</span>
+        </div>
+        <p class="menu-item-desc">Trop mango, qokonut suvi, zanjabil va limon bilan blendda pishirilgan.</p>
+        <button class="add-btn" onclick="addItem('Mango Smoothie', 32000)">+</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cart-bar" id="cartBar">
+  <div class="cart-bar-inner">
+    <div class="cart-summary" id="cartSummary"></div>
+    <div class="cart-total" id="cartTotal"></div>
+    <button class="btn-primary" onclick="openModal()">Buyurtma berish</button>
+  </div>
+</div>
+
+<div style="background: var(--dark2); padding: 2px 0;">
+<section id="experience">
+  <div class="reveal">
+    <p class="section-eyebrow">— Nima uchun Noor?</p>
+    <h2 class="section-title">Sizni <em style="font-style:italic; color:var(--gold)">kutib qolamiz</em></h2>
+  </div>
+  <div class="experience-grid reveal">
+    <div class="exp-card">
+      <span class="exp-icon">⚡</span>
+      <h3 class="exp-title">Oldindan Buyurtma</h3>
+      <p class="exp-desc">Uydan buyurtma bering. Stulga o'tirishingiz bilan ovqatingiz tayyor bo'ladi. Kutish yo'q.</p>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">✦</span>
+      <h3 class="exp-title">Sifat Kafolati</h3>
+      <p class="exp-desc">Har bir taom yangi ingredientlardan, usta oshpazlar tomonidan tayyorlanadi.</p>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">◈</span>
+      <h3 class="exp-title">Hashamatli Muhit</h3>
+      <p class="exp-desc">300 kishi sig'adigan elegantli zal. Shaxsiy yechimlar va VIP stol mavjud.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="hours">
+  <div class="reveal">
+    <p class="section-eyebrow">— Ish Vaqti</p>
+    <h2 class="section-title">Har kuni <em style="font-style:italic; color:var(--gold)">ochiq</em></h2>
+  </div>
+  <div class="hours-grid reveal">
+    <div class="hour-card">
+      <div class="hour-day">Dushanba – Juma</div>
+      <div class="hour-time">08:00 — 23:00</div>
+    </div>
+    <div class="hour-card">
+      <div class="hour-day">Shanba</div>
+      <div class="hour-time">09:00 — 00:00</div>
+    </div>
+    <div class="hour-card">
+      <div class="hour-day">Yakshanba</div>
+      <div class="hour-time">10:00 — 22:00</div>
+    </div>
+    <div class="hour-card">
+      <div class="hour-day">Manzil</div>
+      <div class="hour-time" style="font-size: 0.85rem;">Toshkent, Yakkasaroy</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">NOOR</span>
+  <span>+998 71 200 10 10</span>
+  <span>noor@cafe.uz</span>
+  <span>© 2024 Noor Kafe</span>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="orderForm">
+      <div class="modal-title">Buyurtma</div>
+      <p class="modal-sub">Oldindan zahira · Stulda tayyor</p>
+
+      <div class="order-summary">
+        <div class="order-summary-title">Tanlangan taomlar</div>
+        <div id="modalCartItems"><p style="font-size:0.75rem; color: rgba(212,201,154,0.5); letter-spacing:0.05em;">Hali taom tanlanmagan. Menyudan tanlang.</p></div>
+        <div class="order-total-line">
+          <span class="order-total-label">Jami</span>
+          <span class="order-total-amount" id="modalTotal">0 so'm</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Ismingiz</label>
+          <input type="text" class="form-input" id="userName" placeholder="Alisher">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefon</label>
+          <input type="tel" class="form-input" id="userPhone" placeholder="+998 90 123 45 67">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Sana</label>
+          <input type="date" class="form-input" id="orderDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vaqt</label>
+          <input type="time" class="form-input" id="orderTime">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stol raqami (ixtiyoriy)</label>
+        <select class="form-select" id="tableNum">
+          <option value="">Istalgan stol</option>
+          <option value="1">Stol 1 (pencara yaqin)</option>
+          <option value="2">Stol 2</option>
+          <option value="3">Stol 3 (shaxsiy)</option>
+          <option value="vip">VIP Zal</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Qo'shimcha izoh</label>
+        <textarea class="form-textarea" id="userNote" placeholder="Allergiya, maxsus iltimos..."></textarea>
+      </div>
+
+      <button class="btn-primary" style="width:100%; text-align:center; display:block;" onclick="submitOrder()">Buyurtmani Tasdiqlash</button>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Buyurtma Qabul Qilindi!</div>
+      <div class="order-code">
+        <div class="order-code-label">Buyurtma kodi</div>
+        <div class="order-code-value" id="orderCode"></div>
+      </div>
+      <p class="success-msg">
+        Buyurtmangiz qabul qilindi.<br>
+        Kelishingizdan <strong style="color:var(--gold)">20 daqiqa oldin</strong> taomingiz tayyorlanadi.<br>
+        Stulga o'tirishingiz bilan ovqatingiz oldingizda bo'ladi.
+      </p>
+      <button class="btn-outline" style="margin-top: 24px;" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
